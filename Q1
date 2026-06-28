@@ -1,0 +1,37 @@
+//1
+//Try-Catch-Finally
+//Captura exceções em tempo de execução. O bloco finally sempre executa, ideal para fechar recursos.
+
+try {
+    int resultado = 10 / 0; // lança ArithmeticException
+} catch (ArithmeticException e) {
+    System.out.println("Erro: " + e.getMessage());
+} finally {
+    System.out.println("Sempre executa.");
+}
+
+
+//2
+//Throw / Throws
+//Lança uma exceção manualmente (throw) ou declara que o método pode lançar uma exceção (throws).
+
+public void sacar(double valor) throws Exception {
+    if (valor <= 0) {
+        throw new Exception("Valor inválido para saque.");
+    }
+    saldo -= valor;
+}
+
+
+// 3
+//Exceções customizadas
+//Cria classes de exceção próprias herdando de Exception ou RuntimeException.
+
+class SaldoInsuficienteException extends Exception {
+    public SaldoInsuficienteException(String msg) {
+        super(msg);
+    }
+}
+
+// uso:
+throw new SaldoInsuficienteException("Saldo insuficiente!");
